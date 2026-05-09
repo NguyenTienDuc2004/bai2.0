@@ -73,43 +73,57 @@
 - `HopDongCamDo` 1 — n `LichSuThanhToan`
 
 ---
+```
 tiem_cam_do/
+│
 ├── docker-compose.yml
+│
 └── django_app/
-├── Dockerfile
-├── requirements.txt
-├── manage.py
-├── camdo/
-│   ├── init.py        ← import pymysql
-│   ├── settings.py        ← cấu hình MariaDB
-│   └── urls.py
-└── core/
-├── models.py          ← 5 bảng CSDL
-├── views.py           ← trang home
-├── admin.py           ← trang quản trị
-└── templates/
-└── core/
-└── home.html  ← template Jinja2
+    │
+    ├── Dockerfile
+    ├── requirements.txt
+    ├── manage.py
+    │
+    ├── camdo/
+    │   ├── __init__.py        ← import pymysql
+    │   ├── settings.py        ← cấu hình MariaDB
+    │   └── urls.py
+    │
+    └── core/
+        ├── models.py          ← 5 bảng CSDL
+        ├── views.py           ← trang home
+        ├── admin.py           ← trang quản trị
+        └── templates/
+            └── core/
+                └── home.html  ← template Jinja2
+```
 ## Phần 2 - Docker với 3 Service
 
 ### Cấu trúc thư mục dự án
+```
 tiem_cam_do/
+│
 ├── docker-compose.yml
+│
 └── django_app/
-├── Dockerfile
-├── requirements.txt
-├── manage.py
-├── camdo/
-│   ├── init.py        ← import pymysql
-│   ├── settings.py        ← cấu hình MariaDB
-│   └── urls.py
-└── core/
-├── models.py          ← 5 bảng CSDL
-├── views.py           ← trang home
-├── admin.py           ← trang quản trị
-└── templates/
-└── core/
-└── home.html  ← template Jinja2
+    │
+    ├── Dockerfile
+    ├── requirements.txt
+    ├── manage.py
+    │
+    ├── camdo/
+    │   ├── __init__.py
+    │   ├── settings.py
+    │   └── urls.py
+    │
+    └── core/
+        ├── models.py
+        ├── views.py
+        ├── admin.py
+        └── templates/
+            └── core/
+                └── home.html
+```tml  ← template Jinja2
 
 ### Service 1 - MariaDB
 ```yaml
@@ -123,6 +137,7 @@ db:
   ports:
     - "3307:3306"
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/5d86c5b0-bede-4ad7-b836-d0b0c1f6e222" />
 
 ### Service 2 - phpMyAdmin
 ```yaml
@@ -135,6 +150,10 @@ phpmyadmin:
   ports:
     - "8081:80"
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/2f9b78e5-e556-4a0a-bffb-89781b5ed6be" />
+
+<img width="1907" height="1072" alt="image" src="https://github.com/user-attachments/assets/b9c77aa6-54e3-41d1-acbc-605fb85b4117" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/3c67c4d1-2260-4ec2-8b5b-f456483f9c56" />
 
 ### Service 3 - Django
 ```yaml
@@ -145,6 +164,8 @@ web:
   ports:
     - "8000:8000"
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/6d1bfead-a661-4147-a8c2-986d4b3cf23e" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/942c59be-f5ad-4c2b-9beb-e27084c7a296" />
 
 ### Dockerfile
 ```dockerfile
@@ -156,6 +177,7 @@ COPY . .
 EXPOSE 8000
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/76275931-1461-4c83-88f5-19fa8e272e7a" />
 
 ### Kết nối Django với MariaDB (settings.py)
 ```python
@@ -170,6 +192,7 @@ DATABASES = {
     }
 }
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/00a056fb-9c29-4873-a18a-f37165499590" />
 
 ### Models (models.py)
 ```python
@@ -183,6 +206,8 @@ class HopDongCamDo(models.Model):
     lai_suat = models.FloatField(default=3.0)
     trang_thai = models.CharField(max_length=20, choices=TRANG_THAI)
 ```
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/c881505a-399d-4001-bbf8-4029bd2fd792" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/5f97b0c0-719c-4197-a4a8-beab0dd82ecc" />
 
 ### View trang home (views.py)
 ```python
@@ -197,6 +222,7 @@ def home_page(request):
         'hom_nay': hom_nay,
     })
 ```
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/ea22bff4-db83-423d-93e5-af24cae477fb" />
 
 ---
 
@@ -208,41 +234,48 @@ docker compose up -d --build
 docker compose exec web python manage.py migrate
 docker compose exec web python manage.py createsuperuser
 ```
+3 container Running (camdo_db, camdo_web, camdo_pma)
+<img width="1478" height="593" alt="image" src="https://github.com/user-attachments/assets/638fc159-7569-40d4-a35b-5ce4fa01ac13" />
+Kết quả docker compose exec web python manage.py migrate với tất cả OK
+<img width="1480" height="758" alt="image" src="https://github.com/user-attachments/assets/1d0cc15f-e3ef-4c44-92ad-dda777f31903" />
 
-> 📸 **[CHÈN ẢNH `docker compose ps` Ở ĐÂY]**
 
 ### Bước 2 - Trang Admin Django
 **URL:** https://django.nguyentienduc04.io.vn/admin
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/8ed51e43-9aa5-42cc-846c-865e2512aacd" />
 
-> 📸 **[CHÈN ẢNH TRANG ADMIN Ở ĐÂY]**
 
 Tính năng:
-- ✅ Thêm/sửa/xóa Khách hàng
-- ✅ Thêm/sửa/xóa Tài sản
-- ✅ Thêm/sửa/xóa Hợp đồng cầm đồ
-- ✅ Khóa ngoại hiển thị dạng text (tên khách hàng, tên tài sản)
-- ✅ Tìm kiếm và lọc dữ liệu
+- Thêm/sửa/xóa Khách hàng
+- Thêm/sửa/xóa Tài sản
+- Thêm/sửa/xóa Hợp đồng cầm đồ
+- Khóa ngoại hiển thị dạng text (tên khách hàng, tên tài sản)
+- Tìm kiếm và lọc dữ liệu
 
 ### Bước 3 - phpMyAdmin
 **URL:** http://172.23.54.118:8081
 
-> 📸 **[CHÈN ẢNH PHPMYADMIN Ở ĐÂY]**
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/75f0a844-cefc-4bf4-bf46-3e4b049c1c75" />
+
 
 ### Bước 4 - Trang Home (con nợ đến hạn)
 **URL:** https://django.nguyentienduc04.io.vn
 
-> 📸 **[CHÈN ẢNH TRANG HOME CÓ DỮ LIỆU Ở ĐÂY]**
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/617faba8-4163-4e0f-a834-1c1436459fc4" />
+
 
 ### Bước 5 - Cloudflare Tunnel
 ```bash
 cloudflared tunnel run 0bedcbed-c24d-4961-a371-10fe1fde90a4
 ```
 
-> 📸 **[CHÈN ẢNH TERMINAL CLOUDFLARE Ở ĐÂY]**
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/f54c5349-7def-4949-bd2f-450ba61524bb" />
+
 
 **Sub-domain:** https://django.nguyentienduc04.io.vn
 
-> 📸 **[CHÈN ẢNH TRÌNH DUYỆT MỞ LINK CLOUDFLARE Ở ĐÂY]**
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/a67c0495-8dea-444a-ba20-e3b108cf4f3c" />
+*
 
 ---
 
@@ -258,3 +291,18 @@ cloudflared tunnel run 0bedcbed-c24d-4961-a371-10fe1fde90a4
 | Django | 4.2 | Web framework |
 | PyMySQL | 1.1.0 | Driver kết nối DB |
 | Cloudflare Tunnel | 2026.3.0 | Public lên internet |
+---
+
+## Kết Luận
+
+Qua bài tập này, em đã thực hiện được:
+
+- Thiết kế CSDL cho hệ thống quản lý tiệm cầm đồ gồm 5 bảng với các quan hệ khóa ngoại
+- Triển khai Docker với 3 service: MariaDB, phpMyAdmin, Django chạy đồng thời
+- Kết nối Django với MariaDB thông qua PyMySQL
+- Tạo migration để tạo bảng tự động trong CSDL
+- Trang Admin cho phép thêm/sửa/xóa dữ liệu, khóa ngoại hiển thị dạng text
+- Template Jinja2 hiển thị danh sách con nợ đến hạn chưa trả tiền
+- Cloudflare Tunnel public ứng dụng lên internet qua domain `django.nguyentienduc04.io.vn`
+
+Bài tập giúp em hiểu rõ hơn về cách triển khai ứng dụng web thực tế sử dụng Docker, Django và các công nghệ mã nguồn mở.
